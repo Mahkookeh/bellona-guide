@@ -534,7 +534,7 @@ const A={"slash_v": {"tell": 0.167, "hit": 0.9, "len": 1.433, "act": "dash", "o"
 const N={slash_v:['Slash I',1,'Move out of the line'],slash_x:['Slash X',1,'Stand still'],slash_h:['Slash —',1,'Duck'],teleport:['Teleport Attack',1,'Duck'],som_up:['Somersault, axe above',1,'Duck'],som_down:['Somersault, axe below',1,'Jump'],ins_up:['Insane somersault, axe above',1,'Duck'],ins_down:['Insane somersault, axe below',1,'Jump'],wall_b:['Charge B, floor hit',1,'Jump'],staff:['Berserk staff',2,'Duck in the strip'],stomp:['Somersault Stomp',2,'Move to where she landed'],wall_d_up:['Charge D, axe raised',2,'Move behind her'],wall_d_side:['Charge D, axe sideways',2,'Duck'],slam:['Slam after Pinball',2,'Jump']};
 const VERB={duck:'ducked',jump:'jumped',dash:'moved'};
 const win=a=>a.act==='jump'?[Math.max(a.tell,a.hit-.6),a.hit-.06]:a.act==='still'?null:[a.o||a.tell,a.hit-.02];
-let S={on:Object.keys(N),sp:1,lm:false,off:0,best:0,st:{},k:{duck:'ArrowDown',jump:'Space',dash:'ArrowLeft'}};
+let S={on:Object.keys(N),sp:1,learn:true,off:0,best:0,st:{},k:{duck:'ArrowDown',jump:'Space',dash:'ArrowLeft'}};
 try{const x=JSON.parse(localStorage.getItem('bellona')||'null');if(x&&x.st)S={...S,...x,on:x.on.filter(i=>N[i]),k:{...S.k,...x.k}}}catch{}
 const save=()=>{try{localStorage.setItem('bellona',JSON.stringify(S))}catch{}};
 const v=$('dv');let run=false,cur=null,last=null,press=null,judged=false,streak=0,tm=0,bind=null,fr=null,ses=0;const url={};
@@ -542,7 +542,7 @@ const key=c=>({ArrowDown:'↓',ArrowUp:'↑',ArrowLeft:'← →',ArrowRight:'←
 const act=c=>c===S.k.duck?'duck':c===S.k.jump?'jump':c===S.k.dash||(S.k.dash==='ArrowLeft'&&c==='ArrowRight')?'dash':null;
 const say=(c,b,s)=>{$('res').className=c;$('res').firstChild.textContent=b;$('res').lastChild.textContent=s};
 function bar(){const T=$('tl');T.textContent='';if(!cur)return;const a=A[cur],w=win(a),add=(c,x,y)=>{const i=document.createElement('i');i.className=c;i.style.left=x/a.len*100+'%';if(y)i.style.width=(y-x)/a.len*100+'%';T.append(i);return i};
- if(judged||S.lm){if(w)add('w',...w);add('h',a.hit)}if(press&&(judged||S.lm))add('p',Math.max(0,press.t));if(!judged)return add('n',0)}
+ if(judged||S.learn){if(w)add('w',...w);add('h',a.hit)}if(press&&(judged||S.learn))add('p',Math.max(0,press.t));if(!judged)return add('n',0)}
 let nd=null;
 function now(ts){if(fr&&!v.paused){const t=fr.m+(ts-fr.d)/1000*S.sp;if(Math.abs(t-v.currentTime)<.12)return t}return v.currentTime}
 const rv='requestVideoFrameCallback'in HTMLVideoElement.prototype;
@@ -554,7 +554,7 @@ function draw(){const s=S.st;let h=0,n=0,ms=0,mc=0;for(const i in s){h+=s[i].h;n
  for(const b of $('sp').children)b.setAttribute('aria-pressed',+b.dataset.v===S.sp);
  for(const b of $('pads').children)b.lastChild.textContent=key(S.k[b.dataset.a]);
  for(const b of $('ks').children)b.textContent=bind===b.dataset.a?'Press a key…':({duck:'Duck',jump:'Jump',dash:'Move'})[b.dataset.a]+': '+key(S.k[b.dataset.a]);
- $('vm').textContent=`Keys: ${key(S.k.duck)} duck, ${key(S.k.jump)} jump, ${key(S.k.dash)} move`;$('lm').checked=S.lm;$('off').value=S.off;$('ov').textContent=S.off}
+ $('vm').textContent=`Keys: ${key(S.k.duck)} duck, ${key(S.k.jump)} jump, ${key(S.k.dash)} move`;$('lm').checked=S.learn;$('off').value=S.off;$('ov').textContent=S.off}
 function judge(){if(judged)return;judged=true;const a=A[cur],n=N[cur],w=win(a),p=press,x=S.st[cur]||={h:0,n:0,ms:0,mc:0};let good=false,b,s=n[0]+'. ';
  const lead=p?Math.round((a.hit-p.t)*1000):0;
  if(a.act==='still'){good=!p;b=good?'Dodged: you stood still':'Hit: you '+VERB[p.a];s+='Answer: stand still.'}
@@ -572,7 +572,7 @@ function tick(){if(run&&cur){const t=now(performance.now());if(nd)nd.style.left=
 function hit(a,ts){if(!run||!cur||judged||press)return;const t=now(ts||performance.now())+S.off/1000*S.sp;press={a,t};const b=document.querySelector(`#pads [data-a=${a}]`);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160);nd=bar();if(v.paused)press=null}
 async function next(){if(!run)return;const me=ses,pool=S.on;if(!pool.length){stop();say('miss','Pick at least one attack','Tick one in the list.');return}
  const weak=pool.filter(i=>i!==last),c=weak.length?weak:pool;cur=c[Math.random()*c.length|0];last=cur;press=null;judged=false;fr=null;
- if(S.lm)say('',N[cur][2],N[cur][0]+'. Press inside the green part of the bar.');else say('','Watch her…','');
+ if(S.learn)say('',N[cur][2],N[cur][0]+'. Press inside the green part of the bar.');else say('','Watch her…','');
  v.src=url[cur];v.load();nd=bar();
  await new Promise(r=>{if(v.readyState>2)r();else v.addEventListener('canplay',r,{once:true})});
  clearTimeout(tm);tm=setTimeout(()=>{if(!run||me!==ses)return;v.playbackRate=S.sp;if(rv)v.requestVideoFrameCallback(cb);v.play().catch(()=>stop())},350+Math.random()*900)}
@@ -591,7 +591,7 @@ for(const [p,t] of [[1,'Phase 1'],[2,'Phase 2']]){const h=document.createElement
 for(const a of ['duck','jump','dash']){const b=document.createElement('button');b.className='chip';b.dataset.a=a;b.onclick=()=>{stop();bind=a;draw();b.blur()};$('ks').append(b)}
 for(const b of $('sp').children)b.onclick=()=>{S.sp=+b.dataset.v;v.playbackRate=S.sp;save();draw();b.blur()};
 for(const b of $('ps').children)b.onclick=()=>{const p=b.dataset.p;let l=Object.keys(N).filter(i=>p==='all'||(p==='miss'?S.st[i]&&S.st[i].h<S.st[i].n:N[i][1]===+p));if(p==='miss'&&!l.length)return say('','No misses yet','Play a few first.');S.on=l;save();draw();b.blur()};
-$('lm').onchange=()=>{S.lm=$('lm').checked;save();$('lm').blur()};$('off').oninput=()=>{S.off=+$('off').value;$('ov').textContent=S.off;save()};$('off').onchange=()=>$('off').blur();
+$('lm').onchange=()=>{S.learn=$('lm').checked;save();$('lm').blur()};$('off').oninput=()=>{S.off=+$('off').value;$('ov').textContent=S.off;save()};$('off').onchange=()=>$('off').blur();
 $('rst').onclick=()=>{S.st={};S.best=0;streak=0;save();draw()};
 const tabs=[$('tg'),$('tp')];let y=0;
 function tab(p,push){if(p===body.classList.contains('p')&&push)return;if(p)y=scrollY;else stop();body.classList.toggle('p',p);tabs[0].setAttribute('aria-selected',!p);tabs[1].setAttribute('aria-selected',p);if(push){try{history.replaceState(null,'',p?'#practice':'#top')}catch{}scrollTo({top:p?0:y,behavior:'instant'})}}
