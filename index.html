@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bellona boss guide</title>
+<meta name="claude:search" content="MapleStory Bellona boss guide for GMS covering Easy, Normal and Hard: basic info, punishments, every red and purple attack with looping clips and hitbox diagrams, burst strategies. Has a Practice tab, a timing trainer that plays an attack at random and scores whether you duck, jump, move or stand still before the hit. Dark crimson page with a large axe. Also: boss mechanics cheat sheet, dodge trainer, reaction drill.">
+<meta name="description" content="MapleStory Bellona guide for GMS: what every attack looks like, where it hits, how to dodge it, and the burst strats people use. Short clips with slow motion.">
+<meta property="og:title" content="Bellona boss guide">
+<meta property="og:description" content="What every attack looks like, where it hits, and how to dodge it. Easy, Normal and Hard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mahkookeh.github.io/bellona-guide/">
+<meta property="og:image" content="https://mahkookeh.github.io/bellona-guide/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c0a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c0a10'/%3E%3Cpath d='M16 4C6 5 3 14 6 25 9 18 12 16 16 16s7 2 10 9C29 14 26 5 16 4z' fill='%23ff4d4d'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Grenze Gotisch";font-weight:700;font-display:swap;src:url(fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#1c0a10;--deep:#12060a;--panel:#2b121a;--line:#54262f;--ink:#f8ecea;--soft:#d3b5b5;--red:#ff5a55;--blood:#8f1520;--violet:#c19bff;--safe:#62dd8c;--you:#86ccff}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,52px);margin-bottom:18px}h3{font-size:19px;line-height:1.25;margin:0}p{max-width:68ch;margin:0 0 12px}
+a{color:#ffb3a8;text-underline-offset:3px}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+ul,ol{padding-left:1.2em;margin:0 0 14px;max-width:72ch}li{margin:5px 0}li::marker{color:var(--red)}small{color:var(--soft);font-size:13px}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.dark{background:var(--deep)}.viol{background:#1d1029}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 16px;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600;font-size:14px}td:first-child{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,4vw,56px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#bar{position:sticky;top:0;z-index:5;background:#12060af2;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:6px max(5vw,16px)}
+#bar nav{display:flex;overflow-x:auto;flex:1;scrollbar-width:none}#bar nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:11px 10px;border-radius:8px}#bar nav a:hover{background:var(--panel)}
+#spd{display:flex;gap:4px;flex:none;align-items:center}#spd span{font-size:14px;color:var(--soft);margin-right:4px}#spd button{font:600 15px Figtree,system-ui;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:44px;min-width:46px;border-radius:8px;cursor:pointer}#spd button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#1c0a10}
+@media(max-width:700px){#bar{flex-wrap:wrap;gap:2px;justify-content:space-between}#bar nav{flex-basis:100%;order:3}#spd span{display:none}#spd button{min-width:42px}html{scroll-padding-top:116px}}
+</style>
+<div id="bar"><div class="tabs" role="tablist" aria-label="View"><button role="tab" id="tg" aria-controls="guide" aria-selected="true">Guide</button><button role="tab" id="tp" aria-controls="drill" aria-selected="false">Practice</button></div><nav aria-label="Sections"><a href="#stats">Stats</a><a href="#punish">Punishments</a><a href="#loop">The loop</a><a href="#red">Red</a><a href="#walls">Walls</a><a href="#pinball">Pinball</a><a href="#berserk">Berserk</a><a href="#purple">Purple</a><a href="#strats">Strats</a><a href="#sources">Sources</a></nav><div id="spd" role="group" aria-label="Clip speed"><span>Clip speed</span><button id="s1" data-r="1" aria-pressed="true">1x</button><button id="s2" data-r="0.5" aria-pressed="false">½x</button><button id="s4" data-r="0.25" aria-pressed="false">¼x</button></div></div>
+<style>
+#drill{display:none;padding:clamp(20px,3vw,36px) max(5vw,16px) 56px;min-height:90vh}
+body.p #drill{display:block}body.p #guide,body.p #bar nav,body.p #spd{display:none}
+#drill>*{max-width:1240px;margin-inline:auto}#drill h2{margin-bottom:6px}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:28px;align-items:start}
+#stage{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:480/222}
+#stage video{display:block;width:100%;height:100%;object-fit:cover}
+#veil{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;background:#12060ac9;text-align:center;padding:12px}#veil[hidden]{display:none}#veil p{margin:0;font-size:16px}
+.go1{font:700 20px Figtree,system-ui;background:var(--red);color:#1c0a10;border:0;border-radius:10px;min-height:54px;padding:0 34px;cursor:pointer}.go1:hover{background:#ff7a74}
+#res{min-height:92px;padding:14px 0 10px}#res b{display:block;font-size:clamp(22px,2.6vw,28px);line-height:1.2}#res.good b{color:var(--safe)}#res.miss b{color:#ff8f86}#res span{color:var(--soft)}
+#tl{position:relative;height:26px;background:var(--panel);border-radius:6px;overflow:hidden}#tl i{position:absolute;top:0;bottom:0}#tl .w{background:#2e7a4c}#tl .h{width:4px;background:var(--red)}#tl .p{width:4px;background:var(--you)}#tl .n{width:2px;background:#fff}
+#tk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);margin:7px 0 18px}#tk i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+#pads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#pads button{font:700 18px Figtree,system-ui;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:68px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}#pads button small{display:block;font-weight:400}#pads button.on{background:var(--you);border-color:var(--you);color:#12060a}#pads button.on small{color:#12060a}
+#score{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 20px}#score div{font-size:14px;color:var(--soft)}#score b{display:block;font-size:26px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.opt h3{margin:22px 0 8px}.opt h3:first-of-type{margin-top:0}.chip{font:600 15px Figtree,system-ui;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:42px;padding:0 12px;border-radius:8px;cursor:pointer}.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#1c0a10}.chip:hover{border-color:#8a4350}.chips{display:flex;flex-wrap:wrap;gap:6px}
+#atk label{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;min-height:40px;padding:4px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.25;cursor:pointer}#atk input,.lrn input{width:18px;height:18px;accent-color:var(--red);margin:0}#atk output{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}#atk p{font-size:14px;color:var(--soft);margin:12px 0 2px}
+.lrn{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}#off{width:100%;accent-color:var(--red)}
+.tabs{display:flex;gap:4px;flex:none}.tabs button{font:700 16px Figtree,system-ui;color:var(--ink);background:none;border:0;min-height:44px;padding:0 14px;border-radius:8px;cursor:pointer}.tabs button:hover{background:var(--panel)}.tabs button[aria-selected=true]{background:var(--ink);color:#1c0a10}
+@media(max-width:960px){.dl{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){#stage{margin-inline:calc(-1*max(5vw,16px));border-radius:0}#res{min-height:104px}}
+</style>
+<section id="drill" role="tabpanel" aria-labelledby="tp"><h2>Practice dodging</h2><p>She attacks at random. Press the right answer before it hits. For the X slash, press nothing.</p>
+<div class="dl"><div>
+<div id="stage"><video id="dv" muted playsinline preload="none"></video><div id="veil"><button class="go1" id="start">Start</button><p id="vm">Keys: ↓ duck, Space jump, ← or → move</p></div></div>
+<div id="res" role="status" aria-live="polite"><b>Ready when you are</b><span>You’re the blue dot.</span></div>
+<div id="tl" aria-hidden="true"></div><div id="tk"><span><i style="background:#2e7a4c"></i>Good time to press</span><span><i style="background:var(--you)"></i>You pressed</span><span><i style="background:var(--red)"></i>Hit lands</span></div>
+<div id="pads"><button data-a="duck">Duck<small></small></button><button data-a="jump">Jump<small></small></button><button data-a="dash">Move<small></small></button></div>
+</div><div class="opt">
+<div id="score"><div><b id="sk">0</b>Streak</div><div><b id="sb">0</b>Best</div><div><b id="sa">–</b>Dodged</div><div><b id="sm">–</b>Avg lead</div></div>
+<h3>Speed</h3><div class="chips" id="sp"><button class="chip" data-v="0.5">0.5x</button><button class="chip" data-v="0.75">0.75x</button><button class="chip" data-v="1">1x</button><button class="chip" data-v="1.25">1.25x</button></div>
+<label class="lrn"><input type="checkbox" id="lm">Show the answer and timing while I learn</label>
+<h3>Attacks</h3><div class="chips" id="ps"><button class="chip" data-p="all">All</button><button class="chip" data-p="1">Phase 1</button><button class="chip" data-p="2">Phase 2</button><button class="chip" data-p="miss">My misses</button></div><div id="atk"></div>
+<h3>Keys</h3><div class="chips" id="ks"></div>
+<h3><label for="off">Input offset: <span id="ov">0</span> ms</label></h3><input type="range" id="off" min="-150" max="150" step="5" value="0"><p><small>If you press on time but it says late, move this left.</small></p>
+<button class="chip" id="rst">Reset stats</button>
+</div></div>
+<p style="margin-top:28px"><small>Timings come from 메모지’s KMS clips, with the video’s pauses cut out. The hit moment is read off the footage to within about 50 ms. The green jump window is my estimate, since jump height and hang time vary by class. Yellow shapes are the video’s own highlights on her axe. Real patterns can come at different speeds by difficulty.</small></p>
+</section>
+
+<div id="guide" role="tabpanel" aria-labelledby="tg">
+<style>
+#top{position:relative;overflow:hidden;background:linear-gradient(100deg,#1c0a10 30%,#5a0d17 78%,#8f1520);min-height:min(680px,88vh);display:grid;align-items:center;padding:56px max(5vw,16px)}
+#top>svg{position:absolute;right:-5%;top:-6%;height:118%;width:auto;max-width:none}
+#top>div{position:relative;width:100%;max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(58px,9vw,112px)}#top .sub{font-size:19px;color:var(--soft);margin:8px 0 22px;max-width:30em}
+#top ul{max-width:33em;font-size:18px}#top li{margin:8px 0}
+@media(max-width:760px){#top>svg{right:-62%;opacity:.16}}
+</style>
+<section id="top">
+<svg viewBox="0 0 620 700" aria-hidden="true"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a5c"/><stop offset="1" stop-color="#a3101f"/></linearGradient><linearGradient id="k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d0a12"/><stop offset="1" stop-color="#12060a"/></linearGradient></defs>
+<g transform="rotate(24 310 330)"><rect x="298" y="60" width="26" height="760" fill="url(#k)"/><path d="M298 60h9v760h-9z" fill="#6d2230"/>
+<path d="M300 150C180 120 92 60 70 10 10 150 10 330 78 470c30-62 110-120 222-136z" fill="url(#b)"/><path d="M70 10C10 150 10 330 78 470 48 320 48 160 70 10z" fill="#ffd0c4"/>
+<path d="M322 150c120-30 208-90 230-140 60 140 60 320-8 460-30-62-110-120-222-136z" fill="#b5172a"/><path d="M552 10c60 140 60 320-8 460 30-150 30-310 8-460z" fill="#ff8478"/>
+<circle cx="311" cy="242" r="74" fill="#1a070c"/><path d="M247 242c34-44 94-44 128 0-34 44-94 44-128 0z" fill="#ffe3da"/><circle cx="311" cy="242" r="27" fill="#d6182c"/><ellipse cx="311" cy="242" rx="7" ry="25" fill="#1a070c"/>
+<path d="M311-20l30 82h-60z" fill="url(#b)"/></g></svg>
+<div><h1>Bellona</h1><p class="sub">Boss guide for Easy, Normal and Hard. Updated Dec 16, 2026 for GMS v.273.</p><ul>
+<li><strong>Red attack = lose a heart.</strong> No HP damage. 0 hearts = kicked out.</li>
+<li><strong>Purple attack = lose HP</strong> and some gauge. No heart lost.</li>
+<li>Gauge fills in about 31s → <strong>Insane Mode</strong> (dark screen, about 31s): you deal <strong>+30% FD</strong>, she only uses red attacks, and she hurts herself with each one.</li>
+<li>Take no hits for a whole Insane Mode → <strong>+1 heart</strong>.</li>
+<li><strong>If in doubt, duck.</strong> Jump only for floor hits.</li>
+<li>No map patterns. It’s just you and her.</li>
+</ul>
+<button class="go1" data-go="practice" style="margin-top:14px">Practice dodging</button></div>
+</section>
+<section class="band" id="stats"><h2>Basic info</h2><div class="two"><div><table>
+
+<thead>
+<tr>
+<th></th>
+<th>Easy</th>
+<th>Normal</th>
+<th>Hard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hearts</td>
+<td>8</td>
+<td>8</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Sacred Power</td>
+<td>400</td>
+<td>450</td>
+<td>550</td>
+</tr>
+<tr>
+<td>HP, Phase 1</td>
+<td>316T</td>
+<td>1.652Q</td>
+<td>5.564Q</td>
+</tr>
+<tr>
+<td>HP, Phase 2</td>
+<td>463T</td>
+<td>2.470Q</td>
+<td>8.152Q</td>
+</tr>
+<tr>
+<td>HEXA stat: solo</td>
+<td>45k</td>
+<td>89k</td>
+<td>127k</td>
+</tr>
+<tr>
+<td>HEXA stat: duo</td>
+<td>32k</td>
+<td>67k</td>
+<td>107k</td>
+</tr>
+<tr>
+<td>HEXA stat: trio</td>
+<td>25k</td>
+<td>57k</td>
+<td>93k</td>
+</tr>
+<tr>
+<td>Roughly between</td>
+<td>Easy Kaling and Normal Kalos</td>
+<td>Normal Kaling and Chaos Kalos</td>
+<td>Hard Limbo and Hard Baldrix</td>
+</tr>
+<tr>
+<td>Red hitboxes shown?</td>
+<td>Yes, outside Insane</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</div><div><ul>
+<li><strong>All modes:</strong> Lv. 280, 380% PDR, 1–3 players, 20 min, 10s pot cooldown, one clear a week (shared).</li>
+<li><strong>Unlock:</strong> finish the Arteria quests → 4 Solatum quests → beat Story Mode → enter from Exile’s Gorge or the Boss UI.</li>
+<li><strong>Drops to care about:</strong> Sanguinary Spirit (Brilliant Boss face accessory, Hard only), Berserk Eternal Armor Box (Hard), Enduring Vengeance (Normal 1, Hard 2; 10 makes an Eternal shoe, glove or cape).</li>
+<li><strong>Event:</strong> <a rel="noopener" href="https://www.nexon.com/maplestory/news/update/49130/v-273-maplayer-one-part-2-patch-notes">Zealot’s Crucible</a> clear rewards until Feb 9, 2027. Enter the loot room or it won’t count.</li>
+</ul>
+<p><small>Stats and drop amounts are from KMS and could differ in GMS.</small></p></div></div></section>
+<section class="band dark" id="punish"><h2>What you get punished for</h2><table class="stack">
+
+<thead>
+<tr>
+<th>Mistake</th>
+<th>What it costs (Easy / Normal / Hard)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hit by red</td>
+<td>1 heart, gauge -200 / -400 / -600</td>
+</tr>
+<tr>
+<td>Hit by purple</td>
+<td>30–45% HP, gauge -80 / -80 / -160</td>
+</tr>
+<tr>
+<td>Hit by red <strong>during Insane</strong></td>
+<td>All of the above. She heals 1% (0.5% duo, 0.33% trio), Insane ends sooner, and you lose the +1 heart</td>
+</tr>
+<tr>
+<td>Touching the red walls (Merciless Charge)</td>
+<td>1 heart, then you’re teleported to the middle</td>
+</tr>
+<tr>
+<td>Standing near her in the cutscenes</td>
+<td>1 heart in Phase 1, up to 2 in Phase 2</td>
+</tr>
+<tr>
+<td>Dying to purple</td>
+<td>1 heart</td>
+</tr>
+<tr>
+<td>0 hearts</td>
+<td>Out of the boss. Revives don’t work</td>
+</tr>
+</tbody>
+</table>
+<p>Gauge loss is split by party size: half in a duo, a third in a trio.</p>
+</section>
+<style>#loop h3{margin:22px 0 10px}.clip{margin:0}.clip video,.clip img{display:block;width:100%;height:auto;aspect-ratio:480/222;object-fit:cover;background:#000;border-radius:10px;cursor:pointer}.clip img{cursor:default}figcaption{font-size:15px;color:var(--soft);padding-top:7px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}</style>
+<section class="band" id="loop"><h2>The loop</h2><div class="two"><div><ol type="1">
+<li><strong>Normal, about 31s.</strong> Gauge climbs 33 per second to 1000. Dodge everything and it fills fastest.</li>
+<li><strong>Insane, about 31s.</strong> Gauge drains 33 per second. Screen goes black and she only flashes before each attack. Each attack costs her 0.12–0.78% HP.</li>
+<li><strong>Marks.</strong> Each Insane leaves 1 mark on the map in Phase 1, 2 in Phase 2.</li>
+<li><strong>Berserk, at 3 marks.</strong> Red screen. She uses one attack per mark, and +30% FD stays on. This is every 3rd Insane in Phase 1, every 2nd in Phase 2.</li>
+</ol>
+<h3>Bind rules</h3>
+<ul>
+<li>If the gauge is full but she’s mid-attack, Insane waits. Binding her starts it right away.</li>
+<li>Bind cancels Merciless Charge, Pinball and any Berserk mark.</li>
+<li>A bound boss doesn’t attack, so she doesn’t hurt herself.</li>
+</ul>
+</div><div><h3 style="margin-top:0">What unlocks when</h3><table class="stack">
+<thead>
+<tr>
+<th>Stage</th>
+<th>New attacks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cutscene 1</td>
+<td>Hits the left side. Step right</td>
+</tr>
+<tr>
+<td>Phase 1</td>
+<td>Raptured Vanquish, Teleport Attack, Somersault</td>
+</tr>
+<tr>
+<td>Phase 1, below 50%</td>
+<td>Merciless Charge: A and B, 2 in a row</td>
+</tr>
+<tr>
+<td>Cutscene 2</td>
+<td>3 hits around her. Don’t approach, or bind it</td>
+</tr>
+<tr>
+<td>Phase 2</td>
+<td>Pinball, Somersault Stomp, Merciless Charge C, 3 in a row</td>
+</tr>
+<tr>
+<td>Phase 2, below 50%</td>
+<td>Merciless Charge D, extra slam after Pinball</td>
+</tr>
+</tbody>
+</table>
+</div></div><div class="pair"><figure class="clip"><video src="clips/cutscene1.mp4" poster="clips/cutscene1.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Phase 1 entrance, player under Bellona loses a heart"></video><figcaption>Cutscene 1: standing here costs a heart</figcaption></figure><figure class="clip"><video src="clips/cutscene2.mp4" poster="clips/cutscene2.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Phase 2 entrance, player walks toward Bellona and loses a heart"></video><figcaption>Cutscene 2: the middle and right get hit</figcaption></figure></div></section>
+<style>
+article{background:var(--panel);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}article .do{font-size:clamp(23px,2.6vw,28px);line-height:1.15;font-weight:700;color:#ff8f86;margin:4px 0 0}
+.dias{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.dia{margin:0}.dias .dia:only-child{max-width:300px}.dia svg{display:block;width:100%;background:var(--deep);border-radius:8px}.dia figcaption{font-size:14px}
+.bad{fill:#ff4d4d;fill-opacity:.42}.ok{fill:#62dd8c;fill-opacity:.32;stroke:#62dd8c}.ok.solid{fill:#1f5235;fill-opacity:1}.you{fill:var(--you)}.her{fill:#fff}.axe{fill:#ff4d4d}.wall{fill:#d3202f}.floor{stroke:#7a4b53}.cross{stroke:#ff4d4d;stroke-opacity:.5;stroke-width:14}.haft{stroke:#fff;stroke-width:3}.hand{stroke:#fff;stroke-width:4;stroke-linecap:round;fill:none}.go{stroke:var(--you);stroke-width:2.5;fill:none;marker-end:url(#m)}
+dl{margin:auto 0 0;display:grid;gap:6px;font-size:16px}dl div{display:grid;grid-template-columns:104px 1fr;gap:10px}dt{color:var(--soft)}dd{margin:0}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;margin-bottom:20px}.key span{display:flex;align-items:center;gap:7px}.key i{width:15px;height:15px;border-radius:4px;flex:none}
+.grid+h3,.sub3{margin:38px auto 12px;font-size:24px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86ccff"/></marker></defs></svg>
+<section class="band dark" id="red"><h2>Red attacks cost a heart</h2>
+<p>Duck for air hits, jump for floor hits. In the clips you’re following the green character, and green boxes mean stand here. Tap a clip to pause it.</p>
+<div class="key"><span><i style="background:var(--you);border-radius:50%"></i>You</span><span><i style="background:#fff;border-radius:50%"></i>Bellona</span><span><i style="background:#a3323a"></i>Gets hit</span><span><i style="background:#2e7a4c"></i>Safe</span><span><small>Diagrams are simplified, not to scale. Cooldowns are Easy / Normal / Hard.</small></span></div>
+<div class="grid"><article class=""><header><h3>Raptured Vanquish, Phase 1</h3><p class="do">— duck, X stand still, I dash</p></header><figure class="clip"><video src="clips/vanquish_p1.mp4" poster="clips/vanquish_p1.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Three slashes in Phase 1: dash out of the vertical, stand still for the X, duck the horizontal"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="— Duck"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="4" y="26" width="216" height="50"/><g class="her"><circle cx="56" cy="70" r="8"/><path d="M44 100L56 76L68 100z"/></g><g class="you"><circle cx="134" cy="93" r="7"/><rect x="142" y="90" width="22" height="10" rx="4"/></g></svg><figcaption>— Duck</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="X Stand still"><path class="floor" d="M0 100.5H224"/><path class="cross" d="M40 6L184 98M184 6L40 98"/><g class="you"><circle cx="112" cy="73" r="7"/><rect x="107" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>X Stand still</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="I Let it lock on, then dash out"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="54" y="4" width="36" height="96"/><g class="you"><circle cx="158" cy="73" r="7"/><rect x="153" y="81" width="10" height="19" rx="4"/></g><path class="go" d="M80 86H142"/></svg><figcaption>I Let it lock on, then dash out</figcaption></figure></div><dl><div><dt>Tell</dt><dd>Symbol over her head, then the hit. Random order, each symbol once.</dd></div><div><dt>Cooldown</dt><dd>12 / 12 / 10s <small>Easy / Normal / Hard</small></dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=564s">9:24</a></dd></div></dl></article><article class=""><header><h3>Raptured Vanquish, Phase 2</h3><p class="do">Memorize the order, same answers</p></header><figure class="clip"><video src="clips/vanquish_p2.mp4" poster="clips/vanquish_p2.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Phase 2: three symbols shown first, then three hits"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="The vertical covers the map: small step into a gap"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="16" y="4" width="22" height="96"/><rect class="bad" x="60" y="4" width="22" height="96"/><rect class="bad" x="104" y="4" width="22" height="96"/><rect class="bad" x="148" y="4" width="22" height="96"/><rect class="bad" x="192" y="4" width="22" height="96"/><g class="you"><circle cx="137" cy="73" r="7"/><rect x="132" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>The vertical covers the map: small step into a gap</figcaption></figure></div><dl><div><dt>Tell</dt><dd>Shows all 3 symbols first, then 3 hits about 1s apart.</dd></div><div><dt>Cooldown</dt><dd>12 / 12 / 10s</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=826s">13:46</a></dd></div></dl></article><article class=""><header><h3>Somersault, axe above her</h3><p class="do">Duck</p></header><figure class="clip"><video src="clips/somersault_up.mp4" poster="clips/somersault_up.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona upright in the air, player ducks"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Air gets hit"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="4" y="4" width="216" height="72"/><g class="her"><circle cx="112" cy="38" r="8"/><path d="M100 68L112 44L124 68z"/></g><path class="axe" d="M94 30A18 18 0 0 1 130 30z"/><g class="you"><circle cx="160" cy="93" r="7"/><rect x="168" y="90" width="22" height="10" rx="4"/></g></svg><figcaption>Air gets hit</figcaption></figure></div><dl><div><dt>Tell</dt><dd>She vanishes, then appears mid-air in the middle, right side up.</dd></div><div><dt>Cooldown</dt><dd>15 / 12 / 8s</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=611s">10:11</a></dd></div></dl></article><article class=""><header><h3>Somersault, axe below her</h3><p class="do">Jump</p></header><figure class="clip"><video src="clips/somersault_down.mp4" poster="clips/somersault_down.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona upside down, player jumps the floor hit"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Floor gets hit"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="4" y="74" width="216" height="26"/><g class="her"><circle cx="112" cy="42" r="8"/><path d="M100 12L112 36L124 12z"/></g><path class="axe" d="M94 52A18 18 0 0 0 130 52z"/><g class="you"><circle cx="178" cy="33" r="7"/><rect x="173" y="41" width="10" height="19" rx="4"/></g><path class="go" d="M178 94V66"/></svg><figcaption>Floor gets hit</figcaption></figure></div><dl><div><dt>Tell</dt><dd>Same start, but she appears upside down.</dd></div><div><dt>Cooldown</dt><dd>15 / 12 / 8s</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=611s">10:11</a></dd></div></dl></article><article class=""><header><h3>Teleport Attack</h3><p class="do">Duck</p></header><figure class="clip"><video src="clips/teleport.mp4" poster="clips/teleport.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona vanishes and reappears behind the player, who ducks"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="She appears behind you"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="28" y="26" width="168" height="50"/><g class="her"><circle cx="72" cy="70" r="8"/><path d="M60 100L72 76L84 100z"/></g><g class="you"><circle cx="110" cy="93" r="7"/><rect x="118" y="90" width="22" height="10" rx="4"/></g></svg><figcaption>She appears behind you</figcaption></figure></div><dl><div><dt>Tell</dt><dd>She vanishes, with its own teleport sound.</dd></div><div><dt>Cooldown</dt><dd>5 / 5 / 3s</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=600s">10:00</a></dd></div></dl></article><article class=""><header><h3>Somersault Stomp, Phase 2</h3><p class="do">Run to where she landed</p></header><figure class="clip"><video src="clips/stomp.mp4" poster="clips/stomp.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona drops from the ceiling, player runs to the landing spot"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="First, get off the drop spot"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="48" y="4" width="56" height="96"/><g class="her"><circle cx="76" cy="26" r="8"/><path d="M64 56L76 32L88 56z"/></g><g class="you"><circle cx="172" cy="73" r="7"/><rect x="167" y="81" width="10" height="19" rx="4"/></g><path class="go" d="M98 86H156"/></svg><figcaption>First, get off the drop spot</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Then run to where she landed"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="4" y="4" width="46" height="96"/><rect class="bad" x="106" y="4" width="114" height="96"/><rect class="ok" x="50" y="4" width="56" height="96"/><g class="you"><circle cx="78" cy="73" r="7"/><rect x="73" y="81" width="10" height="19" rx="4"/></g><path class="go" d="M168 86H92"/></svg><figcaption>Then run to where she landed</figcaption></figure></div><dl><div><dt>Tell</dt><dd>A normal Somersault first, then she drops from the ceiling at a random spot.</dd></div><div><dt>Cooldown</dt><dd>25 / 25 / 15s</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=912s">15:12</a></dd></div></dl></article></div>
+<h3 class="sub3">Somersault in Insane Mode</h3><ul>
+<li>Red glow just above <strong>your</strong> head = axe below = <strong>jump</strong></li>
+<li>No glow there = axe above = <strong>duck</strong></li>
+<li>It flashes fast, so watch the <a rel="noopener" href="https://www.youtube.com/watch?v=hiF3FAK1Fi8&amp;t=266s">side-by-side clip at 4:26</a></li>
+</ul>
+<div class="pair"><figure class="clip"><video src="clips/insane_jump.mp4" poster="clips/insane_jump.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Insane Mode, faint red glow over the player, then a low axe hit"></video><figcaption>Glow above your head: axe below, jump</figcaption></figure><figure class="clip"><video src="clips/insane_duck.mp4" poster="clips/insane_duck.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Insane Mode, no glow, then a high axe hit"></video><figcaption>No glow: axe above, duck</figcaption></figure><figure class="clip"><img src="clips/insane_axes.jpg" width="360" height="156" loading="lazy" alt="The two Insane Mode somersault hits side by side"><figcaption>What the hit looks like: above (left), below (right)</figcaption></figure><figure class="clip"><video src="clips/insane_enter.mp4" poster="clips/insane_enter.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Screen goes dark as Insane Mode starts and a mark appears"></video><figcaption>Entering Insane, with the mark she leaves circled</figcaption></figure></div></section>
+<section class="band" id="walls"><h2>Merciless Charge: the side she comes from tells you the answer</h2><ul>
+<li><strong>Tell:</strong> she rushes to the middle, the camera locks and red walls appear.</li>
+<li><strong>The dash hits too.</strong> It goes for whoever has the mark over their head, and the mark re-rolls after every attack.</li>
+<li>Never from the same side twice in a row. Go back to the middle after each one.</li>
+<li><strong>D is the hardest attack in the fight:</strong> it’s 2 hits in a row, each randomly sideways or raised. Save an iframe for it.</li>
+<li>A bind ends the whole thing.</li>
+<li>Cooldown: 30 / 30 / 27s in Phase 1, 25s in Phase 2. Clips: <a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=693s">A and B</a>, <a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=961s">C</a>, <a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=976s">D</a>.</li>
+</ul>
+<div class="grid"><article class=""><header><h3>A, from the top</h3><p class="do">Out, then back in</p></header><figure class="clip"><video src="clips/charge_a.mp4" poster="clips/charge_a.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona dives from the top, lightning spreads from the middle, player moves in"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="She lands on you: run out"><path class="floor" d="M0 100.5H224"/><path class="wall" d="M0 0H224V100H218V6H6V100H0z"/><rect class="bad" x="76" y="6" width="72" height="94"/><g class="her"><circle cx="112" cy="70" r="8"/><path d="M100 100L112 76L124 100z"/></g><g class="you"><circle cx="186" cy="73" r="7"/><rect x="181" y="81" width="10" height="19" rx="4"/></g><path class="go" d="M134 86H170"/></svg><figcaption>She lands on you: run out</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Lightning spreads: run back to her"><path class="floor" d="M0 100.5H224"/><path class="wall" d="M0 0H224V100H218V6H6V100H0z"/><rect class="bad" x="6" y="6" width="70" height="94"/><rect class="bad" x="148" y="6" width="70" height="94"/><rect class="ok" x="76" y="6" width="72" height="94"/><g class="her"><circle cx="96" cy="70" r="8"/><path d="M84 100L96 76L108 100z"/></g><g class="you"><circle cx="126" cy="73" r="7"/><rect x="121" y="81" width="10" height="19" rx="4"/></g><path class="go" d="M182 86H140"/></svg><figcaption>Lightning spreads: run back to her</figcaption></figure></div><dl><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=693s">11:33</a></dd></div></dl></article><article class=""><header><h3>B, from the left</h3><p class="do">Dodge the dash, then jump</p></header><figure class="clip"><video src="clips/charge_b.mp4" poster="clips/charge_b.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona dashes from the left, then the whole floor erupts while the player is in the air"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Whole floor gets hit"><path class="floor" d="M0 100.5H224"/><path class="wall" d="M0 0H224V100H218V6H6V100H0z"/><rect class="bad" x="6" y="76" width="212" height="24"/><g class="her"><circle cx="78" cy="70" r="8"/><path d="M66 100L78 76L90 100z"/></g><g class="you"><circle cx="158" cy="35" r="7"/><rect x="153" y="43" width="10" height="19" rx="4"/></g><path class="go" d="M158 96V68"/></svg><figcaption>Whole floor gets hit</figcaption></figure></div><dl><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=706s">11:46</a></dd></div></dl></article><article class=""><header><h3>C, from the right (Phase 2)</h3><p class="do">Stand in a gap</p></header><figure class="clip"><video src="clips/charge_c.mp4" poster="clips/charge_c.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Yellow lanes get hit, three green lanes are safe"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Three safe gaps"><path class="floor" d="M0 100.5H224"/><path class="wall" d="M0 0H224V100H218V6H6V100H0z"/><rect class="bad" x="6" y="6" width="28" height="94"/><rect class="ok" x="34" y="6" width="24" height="94"/><rect class="bad" x="58" y="6" width="42" height="94"/><rect class="ok" x="100" y="6" width="24" height="94"/><rect class="bad" x="124" y="6" width="42" height="94"/><rect class="ok" x="166" y="6" width="24" height="94"/><rect class="bad" x="190" y="6" width="28" height="94"/><g class="you"><circle cx="112" cy="73" r="7"/><rect x="107" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>Three safe gaps</figcaption></figure></div><dl><div><dt>Tell</dt><dd>In the clip, yellow lanes get hit and green lanes are safe.</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=961s">16:01</a></dd></div></dl></article><article class=""><header><h3>D, axe raised (Phase 2, below 50%)</h3><p class="do">Get behind her</p></header><figure class="clip"><video src="clips/charge_d_raised.mp4" poster="clips/charge_d_raised.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona raises the axe, the player stands behind her"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Front gets hit"><path class="floor" d="M0 100.5H224"/><path class="wall" d="M0 0H224V100H218V6H6V100H0z"/><rect class="bad" x="114" y="14" width="104" height="86"/><g class="her"><circle cx="100" cy="70" r="8"/><path d="M88 100L100 76L112 100z"/></g><path class="haft" d="M100 64V36"/><path class="axe" d="M90 38A10 10 0 0 1 110 38z"/><g class="you"><circle cx="54" cy="73" r="7"/><rect x="49" y="81" width="10" height="19" rx="4"/></g><path class="go" d="M152 86C138 30 78 18 58 60"/></svg><figcaption>Front gets hit</figcaption></figure></div><dl><div><dt>Tell</dt><dd>D always does 2 hits, so read the axe twice.</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=976s">16:16</a></dd></div></dl></article><article class=""><header><h3>D, axe sideways (Phase 2, below 50%)</h3><p class="do">Duck</p></header><figure class="clip"><video src="clips/charge_d_side.mp4" poster="clips/charge_d_side.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona holds the axe level, the player ducks"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Wide area above gets hit"><path class="floor" d="M0 100.5H224"/><path class="wall" d="M0 0H224V100H218V6H6V100H0z"/><rect class="bad" x="22" y="14" width="180" height="62"/><g class="her"><circle cx="82" cy="70" r="8"/><path d="M70 100L82 76L94 100z"/></g><path class="haft" d="M90 78H124"/><path class="axe" d="M122 68A10 10 0 0 1 122 88z"/><g class="you"><circle cx="150" cy="93" r="7"/><rect x="158" y="90" width="22" height="10" rx="4"/></g></svg><figcaption>Wide area above gets hit</figcaption></figure></div><dl><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=976s">16:16</a></dd></div></dl></article></div></section>
+<style>.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-block:20px 24px}</style>
+<section class="band dark" id="pinball"><h2>Pinball: the left side is safe in 4 of 5 routes</h2><ul>
+<li><strong>Tell:</strong> a purple dome closes in around the map.</li>
+<li>She uses 2 of the 5 routes back to back. Each path flashes briefly before she bounces.</li>
+<li><strong>Go left right away</strong> and get out of the middle. Then read the route.</li>
+<li>You can’t hit her while she bounces. There’s a short gap between the 2 sets: hit or bind her there.</li>
+<li>Cooldown: 25 / 25 / 20s. Clip: <a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=860s">14:20</a>.</li>
+</ul>
+<div class="routes"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Inverted triangle: left or right"><path class="floor" d="M0 100.5H224"/><path class="bad" d="M14 100A98 92 0 0 1 210 100z"/><polygon class="ok solid" points="28,100 84,100 60,52"/><polygon class="ok solid" points="140,100 196,100 164,52"/><g class="you"><circle cx="56" cy="73" r="7"/><rect x="51" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>Inverted triangle: left or right</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="M shape: left or right"><path class="floor" d="M0 100.5H224"/><path class="bad" d="M14 100A98 92 0 0 1 210 100z"/><polygon class="ok solid" points="40,100 90,100 68,52"/><polygon class="ok solid" points="124,100 176,100 152,52"/><g class="you"><circle cx="66" cy="73" r="7"/><rect x="61" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>M shape: left or right</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Right side full: left"><path class="floor" d="M0 100.5H224"/><path class="bad" d="M14 100A98 92 0 0 1 210 100z"/><polygon class="ok solid" points="22,100 104,100 40,54"/><g class="you"><circle cx="48" cy="73" r="7"/><rect x="43" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>Right side full: left</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Right side full, nasty version: far left edge only"><path class="floor" d="M0 100.5H224"/><path class="bad" d="M14 100A98 92 0 0 1 210 100z"/><polygon class="ok solid" points="18,100 62,100 46,38"/><g class="you"><circle cx="40" cy="73" r="7"/><rect x="35" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>Right side full, nasty version: far left edge only</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Left side full: right, or jump and blink on the left"><path class="floor" d="M0 100.5H224"/><path class="bad" d="M14 100A98 92 0 0 1 210 100z"/><polygon class="ok solid" points="118,100 198,100 172,50"/><g class="you"><circle cx="168" cy="73" r="7"/><rect x="163" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>Left side full: right, or jump and blink on the left</figcaption></figure></div><div class="grid"><article class=""><header><h3>The bounces</h3><p class="do">Go left right away</p></header><figure class="clip"><video src="clips/pinball.mp4" poster="clips/pinball.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona bounces around the dome twice while the player stands on the left"></video></figure></article><article class=""><header><h3>Final slam, below 50% HP</h3><p class="do">Jump after the second set</p></header><figure class="clip"><video src="clips/pinball_slam.mp4" poster="clips/pinball_slam.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="After the bounces Bellona appears in the air and slams, player jumps"></video></figure></article></div></section>
+<section class="band" id="berserk"><h2>Berserk marks</h2><ul>
+<li>All red attacks. She goes in this order: <strong>Sword → Staff → Single axe → Double axe</strong>. Doubles of one mark go oldest first.</li>
+<li>The next mark lights up with a red beam. Move there for Sword and Staff.</li>
+</ul>
+<div class="grid"><article class=""><header><h3>1. Sword</h3><p class="do">Stand in the triangle</p></header><figure class="clip"><video src="clips/mark_sword.mp4" poster="clips/mark_sword.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="A triangle forms under Bellona and the rest of the map is hit"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Only the triangle under her is safe"><path class="floor" d="M0 100.5H224"/><path class="bad" d="M4 4H220V100H164L112 28L60 100H4z"/><polygon class="ok" points="60,100 164,100 112,28"/><g class="you"><circle cx="112" cy="73" r="7"/><rect x="107" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>Only the triangle under her is safe</figcaption></figure></div><dl><div><dt>Tell</dt><dd>Left when she opens Insane with Raptured Vanquish. You have 0.7s.</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=408s">6:48</a></dd></div></dl></article><article class=""><header><h3>2. Staff (Phase 2)</h3><p class="do">Duck in the pink strip</p></header><figure class="clip"><video src="clips/mark_staff.mp4" poster="clips/mark_staff.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="A long pink strip forms and the player ducks inside it"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Long strip, low to the floor"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="4" y="4" width="216" height="76"/><rect class="bad" x="4" y="80" width="44" height="20"/><rect class="bad" x="176" y="80" width="44" height="20"/><rect class="ok" x="48" y="80" width="128" height="20"/><g class="you"><circle cx="100" cy="93" r="7"/><rect x="108" y="90" width="22" height="10" rx="4"/></g></svg><figcaption>Long strip, low to the floor</figcaption></figure></div><dl><div><dt>Tell</dt><dd>Left when she opens with Pinball. You have 0.8s.</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=416s">6:56</a></dd></div></dl></article><article class=""><header><h3>3. Single axe</h3><p class="do">Hold still, then run far</p></header><figure class="clip"><video src="clips/mark_single.mp4" poster="clips/mark_single.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="A box locks onto the player, the player runs, the axe lands and explodes"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Hold still until she vanishes"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="72" y="4" width="80" height="96"/><g class="you"><circle cx="112" cy="73" r="7"/><rect x="107" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>Hold still until she vanishes</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Run far: it hits, then explodes wide"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="4" y="4" width="148" height="96"/><g class="you"><circle cx="198" cy="73" r="7"/><rect x="193" y="81" width="10" height="19" rx="4"/></g><path class="go" d="M60 86H182"/></svg><figcaption>Run far: it hits, then explodes wide</figcaption></figure></div><dl><div><dt>Tell</dt><dd>Left when she opens with Somersault.</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=432s">7:12</a></dd></div></dl></article><article class=""><header><h3>4. Double axe</h3><p class="do">Wait beside, then step in</p></header><figure class="clip"><video src="clips/mark_double.mp4" poster="clips/mark_double.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Hands rise in sections and the player steps into the cleared spot"></video></figure><div class="dias"><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="Wait next to the hands"><path class="floor" d="M0 100.5H224"/><path class="hand" d="M32 100V86M42 100V80M52 100V86"/><path class="hand" d="M68 100V86M78 100V80M88 100V86"/><path class="hand" d="M158 100V86M168 100V80M178 100V86"/><g class="you"><circle cx="123" cy="73" r="7"/><rect x="118" y="81" width="10" height="19" rx="4"/></g></svg><figcaption>Wait next to the hands</figcaption></figure><figure class="dia"><svg viewBox="0 0 224 112" role="img" aria-label="They rise: step where they were. 4 times"><path class="floor" d="M0 100.5H224"/><rect class="bad" x="106" y="4" width="36" height="96"/><rect class="bad" x="188" y="4" width="30" height="96"/><g class="you"><circle cx="70" cy="73" r="7"/><rect x="65" y="81" width="10" height="19" rx="4"/></g><path class="go" d="M122 84H86"/></svg><figcaption>They rise: step where they were. 4 times</figcaption></figure></div><dl><div><dt>Tell</dt><dd>Left when she opens with Merciless Charge.</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=456s">7:36</a></dd></div></dl></article></div></section>
+<style>.viol article{background:#2c1a3d}.viol article .do{color:var(--violet)}.viol .grid{grid-template-columns:minmax(0,1fr)}.viol li::marker{color:var(--violet)}</style>
+<section class="band viol" id="purple"><h2>Purple attacks cost HP</h2><p>These matter because they slow your gauge. P2 hits harder and adds follow-ups. If you’re too far away she also teleports to you, which does no damage.</p><div class="grid"><article class="wide"><header><h3>Axe Swing</h3><p class="do">Stand on top of her, or walk away</p></header><div class="pair"><figure class="clip"><video src="clips/axe_p1.mp4" poster="clips/axe_p1.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Purple burst around Bellona"></video><figcaption>Phase 1</figcaption></figure><figure class="clip"><video src="clips/axe_p2.mp4" poster="clips/axe_p2.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="After the swing an eye flies at the player and explodes"></video><figcaption>Phase 2: then dodge the eye</figcaption></figure></div><dl><div><dt>Hitbox</dt><dd>Big area around her, after 1.2s</dd></div><div><dt>Damage</dt><dd>35 / 40 / 45%</dd></div><div><dt>Phase 2 adds</dt><dd>An eye that chases you, then explodes. 40 / 40 / 45% each</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=727s">Phase 1</a>, <a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=1046s">Phase 2</a></dd></div></dl></article><article class="wide"><header><h3>Charge Swing</h3><p class="do">Duck</p></header><div class="pair"><figure class="clip"><video src="clips/charge_p1.mp4" poster="clips/charge_p1.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona dashes past while the player ducks"></video><figcaption>Phase 1</figcaption></figure><figure class="clip"><video src="clips/charge_p2.mp4" poster="clips/charge_p2.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Bellona dashes, then follows up with a second swing"></video><figcaption>Phase 2: duck, then the second hit</figcaption></figure></div><dl><div><dt>Hitbox</dt><dd>Her dash path</dd></div><div><dt>Damage</dt><dd>35 / 35 / 40%</dd></div><div><dt>Phase 2 adds</dt><dd>A second hit with big knockback, 40 / 45 / 45%. Wider below 50%</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=737s">Phase 1</a>, <a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=1066s">Phase 2</a></dd></div></dl></article><article class="wide"><header><h3>Floor Creation</h3><p class="do">On top of her: jump</p></header><div class="pair"><figure class="clip"><video src="clips/floor_p1.mp4" poster="clips/floor_p1.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Purple pillars spread outward from Bellona"></video><figcaption>Phase 1: short pillars, then tall</figcaption></figure><figure class="clip"><video src="clips/floor_p2.mp4" poster="clips/floor_p2.jpg" width="480" height="222" muted loop playsinline preload="none" tabindex="0" aria-label="Purple pillars start at the edges and close in"></video><figcaption>Phase 2: outside first, then inward</figcaption></figure></div><dl><div><dt>Hitbox</dt><dd>3 pillars moving outward on both sides. The outermost is full height, so you can’t jump it</dd></div><div><dt>Damage</dt><dd>30 / 30 / 35%</dd></div><div><dt>Phase 2 adds</dt><dd>Can also come inward. Extra pillar and +5% below 50%</dd></div><div><dt>Full clip</dt><dd><a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=744s">Phase 1</a>, <a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU&amp;t=1087s">Phase 2</a></dd></div></dl></article></div></section>
+<style>#strats h3{font-size:24px;margin:36px auto 12px}</style>
+<section class="band" id="strats"><h2>Strats</h2><p>Pick by how comfortable you are. Start with Safe, move down the table as you learn her.</p>
+<table class="stack">
+
+<thead>
+<tr>
+<th>Strat</th>
+<th>How</th>
+<th>Good for</th>
+<th>Catch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Safe: bind burst</strong></td>
+<td>Hold everything. Gauge full → buff, Origin. The bind starts Insane, so you burst in peace with +30% FD</td>
+<td>Learning, first clears</td>
+<td>She’s frozen, so almost no self-damage</td>
+</tr>
+<tr>
+<td><strong>Standard: minis first</strong></td>
+<td>Minis on entry, main burst in the second half of Insane when minis are back</td>
+<td>Most players with spec</td>
+<td>You may have to eat purple hits to line it up</td>
+</tr>
+<tr>
+<td><strong>Min-clear: no bind</strong></td>
+<td>Genesis iframe through the burst instead of binding. She keeps attacking and hurting herself</td>
+<td>Low spec, high skill</td>
+<td>Any red hit heals her and cuts Insane short</td>
+</tr>
+<tr>
+<td><strong>Berserk extend</strong></td>
+<td>Bind her near the end of Berserk. It can’t end while she’s bound, so +30% FD stays on</td>
+<td>Everyone, stacks with the rest</td>
+<td>You need to save a bind</td>
+</tr>
+</tbody>
+</table>
+<h3>Phase 1 burst cycle</h3>
+<p>A Korean min-clear build, tested on Normal.</p>
+<ol type="1">
+<li>Minis on entry.</li>
+<li>Take 2 purple hits on purpose (1 on Hard), then no more hits.</li>
+<li>1st Insane: Origin burst about 15s in.</li>
+<li>2nd Insane: minis.</li>
+<li>3rd Insane: full burst right away.</li>
+<li>Berserk about to end: bind, then minis. Repeat.</li>
+</ol>
+<p>Its author doesn’t trust it for Phase 2, because Pinball and the walls shift the timing.</p>
+<h3>Where players disagree</h3>
+<p>Kobe’s guide says to hold burst for Insane. One Korean min-clear post says delaying burst loses damage, except for the last burst of a phase.</p>
+<h3>What to spend binds on</h3>
+<ul>
+<li>Best targets: Pinball, Merciless Charge, the last Berserk mark.</li>
+<li>Don’t waste them on Teleport Attack, Raptured Vanquish or Somersault.</li>
+<li>In Insane, bind a moment <strong>after</strong> the attack starts, so she still takes the self-damage.</li>
+<li>Short binds (Styx) are popular for cutting Pinball, or for forcing Insane when the gauge is full but she’s mid-attack.</li>
+</ul>
+<h3>Iframes and other saves</h3>
+<table class="stack">
+
+<thead>
+<tr>
+<th>Tool</th>
+<th>Best use</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genesis iframe (10s)</td>
+<td>A burst without binding, or 2 Berserk marks back to back</td>
+<td>Pop it just before the burst</td>
+</tr>
+<tr>
+<td>Short iframe or Ascent</td>
+<td>Merciless Charge D</td>
+<td>Ascent won’t work on her while she bounces in Pinball</td>
+</tr>
+<tr>
+<td>Long iframe</td>
+<td>Start it as Insane begins, to farm the +1 heart</td>
+<td>Insane lasts about 31s, so expect to dodge whatever it doesn’t cover</td>
+</tr>
+<tr>
+<td>Blink or dash</td>
+<td>Vertical slash, the dash before Charge B and C, the “left side full” Pinball route</td>
+<td>Dash too early and the slash follows you</td>
+</tr>
+<tr>
+<td>Parry skills</td>
+<td>Any red attack</td>
+<td>Works even though red does no damage</td>
+</tr>
+<tr>
+<td>Revives, shields, lifesteal</td>
+<td>Nothing here</td>
+<td>Red skips your HP completely</td>
+</tr>
+</tbody>
+</table>
+<p>No iframe up? Every attack has a dodge without one. If Charge D or Pinball keeps killing you, save a bind for it instead.</p>
+<h3>What changes by difficulty</h3>
+<table class="stack">
+
+<thead>
+<tr>
+<th></th>
+<th>Easy</th>
+<th>Normal</th>
+<th>Hard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading her</td>
+<td>Red hitboxes shown outside Insane</td>
+<td>Not shown. Read her stance</td>
+<td>Not shown, and Insane flashes are shorter</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slowest cooldowns</td>
+<td>Somersault and Charge Swing come more often</td>
+<td>Merciless Charge dashes 27% faster, most cooldowns shorter</td>
+</tr>
+<tr>
+<td>One purple hit</td>
+<td>Costs about 2.5s of gauge</td>
+<td>Costs about 2.5s of gauge</td>
+<td>Costs about 5s of gauge</td>
+</tr>
+<tr>
+<td>One red hit</td>
+<td>About 6s</td>
+<td>About 12s</td>
+<td>About 18s</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Learn the fight, burst freely</td>
+<td>Practice reading the axe. Save a bind for Pinball</td>
+<td>5 hearts, so play for clean Insanes and the +1</td>
+</tr>
+</tbody>
+</table>
+<p>Gauge times are for solo: half that in a duo, a third in a trio.</p>
+<h3>What changes by party size</h3>
+<table class="stack">
+
+<thead>
+<tr>
+<th></th>
+<th>Solo</th>
+<th>Duo</th>
+<th>Trio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who she targets</td>
+<td>Always you, so she’s predictable</td>
+<td>Random</td>
+<td>Random</td>
+</tr>
+<tr>
+<td>Heal per red hit in Insane</td>
+<td>1%</td>
+<td>0.5%</td>
+<td>0.33%</td>
+</tr>
+<tr>
+<td>Gauge lost per hit</td>
+<td>Full</td>
+<td>Half</td>
+<td>A third</td>
+</tr>
+<tr>
+<td>Binds</td>
+<td>About 10s of safety at a time</td>
+<td>Alternate them</td>
+<td>Chain Origins for up to 24s</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Control the gauge yourself, line up every burst</td>
+<td>One binds Pinball, the other Merciless Charge</td>
+<td>Rotate binds and stay grouped</td>
+</tr>
+</tbody>
+</table>
+<h3>Party</h3>
+<ul>
+<li>Rotate Origins during Insane: up to 24s of bind, and an easy +1 heart.</li>
+<li>Everyone in the middle before Merciless Charge, since the target is random.</li>
+<li>Stack for the single axe mark, and agree which way to run.</li>
+<li>You can’t see each other in Insane.</li>
+</ul>
+</section>
+<footer class="band dark" id="sources"><h2>Sources</h2><p>Everything here comes from KMS play. Hearts, HP and timings could change in GMS.</p>
+<ul>
+<li>Kobe (iSlingGunz): <a rel="noopener" href="https://www.youtube.com/watch?v=RV9TOdzsxoU">video</a> and <a rel="noopener" href="https://docs.google.com/document/d/1wJ-SfniHgJsPKlB7l5Z9LsHVDvxYGudk59zldJ81_jA/edit">written guide</a>. Stats, cooldowns, HEXA numbers</li>
+<li>메모지: <a rel="noopener" href="https://www.youtube.com/watch?v=hiF3FAK1Fi8">5 min pattern guide</a> (Korean, Easy and Normal). All clips in this guide are from here. Best quick watch</li>
+<li>엔빅: <a rel="noopener" href="https://www.youtube.com/watch?v=9bxlcyI-j1E">pattern guide</a> (Korean, recorded on the test server)</li>
+<li><a rel="noopener" href="https://www.nexon.com/maplestory/news/update/49130/v-273-maplayer-one-part-2-patch-notes">GMS v.273 patch notes</a>. Unlock quests, item names, event</li>
+<li>NamuWiki: <a rel="noopener" href="https://en.namu.wiki/w/%EB%B2%A8%EB%A1%9C%EB%82%98(%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4%ED%86%A0%EB%A6%AC)/%EB%B3%B4%EC%8A%A4%20%EB%AA%AC%EC%8A%A4%ED%84%B0/%EA%B3%B5%EA%B2%A9%20%ED%8C%A8%ED%84%B4">attack patterns</a> and <a rel="noopener" href="https://en.namu.wiki/w/%EB%B2%A8%EB%A1%9C%EB%82%98(%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4%ED%86%A0%EB%A6%AC)/%EB%B3%B4%EC%8A%A4%20%EB%AA%AC%EC%8A%A4%ED%84%B0">boss page</a>. Cross-check, party tips</li>
+<li>Korean strat posts: <a rel="noopener" href="https://www.inven.co.kr/board/maple/5974/7132714">Phase 1 cycle</a>, <a rel="noopener" href="https://www.inven.co.kr/board/maple/2296/187616">Normal solo at 86.9k</a>, <a rel="noopener" href="https://arca.live/b/maplestory/186140896">when to bind</a></li>
+</ul>
+<p><small>Fan-made guide. MapleStory and Bellona belong to Nexon. Clips belong to 메모지 and are shown here with credit.</small></p></footer>
+</div>
+<style>@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:92px 1fr;gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;font-size:14px}.stack td:first-child{font-size:17px}}</style>
+<script>{
+for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>{c.dataset.l=h[i];const w=document.createElement('span');w.append(...c.childNodes);c.append(w)})}
+const vs=[...document.querySelectorAll('#guide video')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;let rate=1;
+const io=new IntersectionObserver(es=>{for(const{target:v,isIntersecting:on}of es){if(on&&!still&&!v.dataset.held){v.playbackRate=rate;v.play().catch(()=>{})}else if(!on)v.pause()}},{rootMargin:'80px'});
+for(const v of vs){v.defaultPlaybackRate=1;io.observe(v);const tog=()=>{if(v.paused){delete v.dataset.held;v.playbackRate=rate;v.play().catch(()=>{})}else{v.dataset.held=1;v.pause()}};v.addEventListener('click',tog);v.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}})}
+const bs=[...document.querySelectorAll('#spd button')];for(const b of bs)b.addEventListener('click',()=>{rate=+b.dataset.r;for(const x of bs)x.setAttribute('aria-pressed',x===b);for(const v of vs){v.defaultPlaybackRate=rate;v.playbackRate=rate}});
+}</script>
+<script>{
+const $=i=>document.getElementById(i),body=document.body;
+// t tell, h hit, e end, o: earliest press that counts
+const A={"slash_v": {"tell": 0.167, "hit": 0.9, "len": 1.433, "act": "dash", "o": 0.3}, "slash_x": {"tell": 0.233, "hit": 0.967, "len": 1.5, "act": "still"}, "slash_h": {"tell": 0.267, "hit": 0.967, "len": 1.767, "act": "duck"}, "teleport": {"tell": 0.367, "hit": 1.667, "len": 2.567, "act": "duck"}, "som_up": {"tell": 1.167, "hit": 2.333, "len": 2.933, "act": "duck"}, "som_down": {"tell": 0.767, "hit": 1.967, "len": 2.7, "act": "jump"}, "ins_up": {"tell": 0.733, "hit": 1.467, "len": 1.633, "act": "duck"}, "ins_down": {"tell": 0.9, "hit": 1.733, "len": 1.833, "act": "jump"}, "stomp": {"tell": 1.5, "hit": 2.467, "len": 3.033, "act": "dash"}, "wall_b": {"tell": 0.467, "hit": 1.567, "len": 2.433, "act": "jump"}, "wall_d_up": {"tell": 0.667, "hit": 1.333, "len": 1.967, "act": "dash"}, "wall_d_side": {"tell": 0.3, "hit": 0.9, "len": 1.5, "act": "duck"}, "slam": {"tell": 0.633, "hit": 1.467, "len": 1.933, "act": "jump"}, "staff": {"tell": 0.867, "hit": 1.867, "len": 3.033, "act": "duck"}};
+const N={slash_v:['Slash I',1,'Move out of the line'],slash_x:['Slash X',1,'Stand still'],slash_h:['Slash —',1,'Duck'],teleport:['Teleport Attack',1,'Duck'],som_up:['Somersault, axe above',1,'Duck'],som_down:['Somersault, axe below',1,'Jump'],ins_up:['Insane somersault, axe above',1,'Duck'],ins_down:['Insane somersault, axe below',1,'Jump'],wall_b:['Charge B, floor hit',1,'Jump'],staff:['Berserk staff',2,'Duck in the strip'],stomp:['Somersault Stomp',2,'Move to where she landed'],wall_d_up:['Charge D, axe raised',2,'Move behind her'],wall_d_side:['Charge D, axe sideways',2,'Duck'],slam:['Slam after Pinball',2,'Jump']};
+const VERB={duck:'ducked',jump:'jumped',dash:'moved'};
+const win=a=>a.act==='jump'?[Math.max(a.tell,a.hit-.6),a.hit-.06]:a.act==='still'?null:[a.o||a.tell,a.hit-.02];
+let S={on:Object.keys(N),sp:1,lm:false,off:0,best:0,st:{},k:{duck:'ArrowDown',jump:'Space',dash:'ArrowLeft'}};
+try{const x=JSON.parse(localStorage.getItem('bellona')||'null');if(x&&x.st)S={...S,...x,on:x.on.filter(i=>N[i]),k:{...S.k,...x.k}}}catch{}
+const save=()=>{try{localStorage.setItem('bellona',JSON.stringify(S))}catch{}};
+const v=$('dv');let run=false,cur=null,last=null,press=null,judged=false,streak=0,tm=0,bind=null,fr=null,ses=0;const url={};
+const key=c=>({ArrowDown:'↓',ArrowUp:'↑',ArrowLeft:'← →',ArrowRight:'← →',Space:'Space',AltLeft:'Alt',ControlLeft:'Ctrl',ShiftLeft:'Shift'})[c]||c.replace(/^(Key|Digit)/,'');
+const act=c=>c===S.k.duck?'duck':c===S.k.jump?'jump':c===S.k.dash||(S.k.dash==='ArrowLeft'&&c==='ArrowRight')?'dash':null;
+const say=(c,b,s)=>{$('res').className=c;$('res').firstChild.textContent=b;$('res').lastChild.textContent=s};
+function bar(){const T=$('tl');T.textContent='';if(!cur)return;const a=A[cur],w=win(a),add=(c,x,y)=>{const i=document.createElement('i');i.className=c;i.style.left=x/a.len*100+'%';if(y)i.style.width=(y-x)/a.len*100+'%';T.append(i);return i};
+ if(judged||S.lm){if(w)add('w',...w);add('h',a.hit)}if(press&&(judged||S.lm))add('p',Math.max(0,press.t));if(!judged)return add('n',0)}
+let nd=null;
+function now(ts){if(fr&&!v.paused){const t=fr.m+(ts-fr.d)/1000*S.sp;if(Math.abs(t-v.currentTime)<.12)return t}return v.currentTime}
+const rv='requestVideoFrameCallback'in HTMLVideoElement.prototype;
+const cb=(_,m)=>{fr={m:m.mediaTime,d:m.expectedDisplayTime};if(run)v.requestVideoFrameCallback(cb)};
+function draw(){const s=S.st;let h=0,n=0,ms=0,mc=0;for(const i in s){h+=s[i].h;n+=s[i].n;ms+=s[i].ms;mc+=s[i].mc}
+ $('sk').textContent=streak;$('sb').textContent=S.best;$('sa').textContent=n?Math.round(h/n*100)+'%':'–';$('sm').textContent=mc?Math.round(ms/mc)+'ms':'–';
+ for(const o of document.querySelectorAll('#atk output')){const x=s[o.dataset.i];o.textContent=x?x.h+'/'+x.n:''}
+ for(const c of document.querySelectorAll('#atk input'))c.checked=S.on.includes(c.value);
+ for(const b of $('sp').children)b.setAttribute('aria-pressed',+b.dataset.v===S.sp);
+ for(const b of $('pads').children)b.lastChild.textContent=key(S.k[b.dataset.a]);
+ for(const b of $('ks').children)b.textContent=bind===b.dataset.a?'Press a key…':({duck:'Duck',jump:'Jump',dash:'Move'})[b.dataset.a]+': '+key(S.k[b.dataset.a]);
+ $('vm').textContent=`Keys: ${key(S.k.duck)} duck, ${key(S.k.jump)} jump, ${key(S.k.dash)} move`;$('lm').checked=S.lm;$('off').value=S.off;$('ov').textContent=S.off}
+function judge(){if(judged)return;judged=true;const a=A[cur],n=N[cur],w=win(a),p=press,x=S.st[cur]||={h:0,n:0,ms:0,mc:0};let good=false,b,s=n[0]+'. ';
+ const lead=p?Math.round((a.hit-p.t)*1000):0;
+ if(a.act==='still'){good=!p;b=good?'Dodged: you stood still':'Hit: you '+VERB[p.a];s+='Answer: stand still.'}
+ else if(!p){b='Hit: no press';s+='Answer: '+n[2].toLowerCase()+'.'}
+ else if(p.a!==a.act){b='Hit: you '+VERB[p.a];s+='Answer: '+n[2].toLowerCase()+'.'}
+ else if(p.t<w[0]){b=a.act==='jump'&&p.t>=a.tell?'Too early: you’d land on the hit':'Too early: she hadn’t shown it yet';s+=`You pressed ${lead} ms before the hit.`}
+ else if(p.t>w[1]){b=lead>=0?'Just too late':'Too late';s+=lead>=0?`You pressed ${lead} ms before the hit.`:`You pressed ${-lead} ms after the hit.`}
+ else{good=true;b='Dodged with '+lead+' ms to spare';s+=n[2]+'.';x.ms+=lead;x.mc++}
+ x.n++;if(good){x.h++;streak++;S.best=Math.max(S.best,streak)}else streak=0;
+ say(good?'good':'miss',b,s);save();draw();nd=bar();cur_ok=good}
+let cur_ok=true;
+function tick(){if(run&&cur){const t=now(performance.now());if(nd)nd.style.left=Math.min(100,t/A[cur].len*100)+'%';
+ if(!judged){const a=A[cur];if(press&&press.t<=a.hit&&(a.act==='still'||true)&&t>=Math.min(a.hit,press.t+.02))judge();else if(t>a.hit+.18)judge()}}
+ if(run)requestAnimationFrame(tick)}
+function hit(a,ts){if(!run||!cur||judged||press)return;const t=now(ts||performance.now())+S.off/1000*S.sp;press={a,t};const b=document.querySelector(`#pads [data-a=${a}]`);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),160);nd=bar();if(v.paused)press=null}
+async function next(){if(!run)return;const me=ses,pool=S.on;if(!pool.length){stop();say('miss','Pick at least one attack','Tick one in the list.');return}
+ const weak=pool.filter(i=>i!==last),c=weak.length?weak:pool;cur=c[Math.random()*c.length|0];last=cur;press=null;judged=false;fr=null;
+ if(S.lm)say('',N[cur][2],N[cur][0]+'. Press inside the green part of the bar.');else say('','Watch her…','');
+ v.src=url[cur];v.load();nd=bar();
+ await new Promise(r=>{if(v.readyState>2)r();else v.addEventListener('canplay',r,{once:true})});
+ clearTimeout(tm);tm=setTimeout(()=>{if(!run||me!==ses)return;v.playbackRate=S.sp;if(rv)v.requestVideoFrameCallback(cb);v.play().catch(()=>stop())},350+Math.random()*900)}
+v.addEventListener('ended',()=>{if(!run)return;if(!judged)judge();const me=ses;clearTimeout(tm);tm=setTimeout(()=>{if(me===ses)next()},cur_ok?500:1500)});
+async function start(){const b=$('start');b.disabled=true;b.textContent='Loading…';try{await Promise.all(Object.keys(A).map(async i=>{if(url[i])return;const r=await fetch('practice/'+i+'.mp4');if(!r.ok)throw 0;url[i]=URL.createObjectURL(await r.blob())}))}catch{for(const i in A)url[i]||='practice/'+i+'.mp4'}
+ b.disabled=false;b.textContent='Resume';if(!body.classList.contains('p'))return;ses++;run=true;$('veil').hidden=true;b.blur();tick();next()}
+function stop(){if(!run)return;run=false;ses++;clearTimeout(tm);v.pause();cur=null;press=null;$('veil').hidden=false;$('vm').textContent='Paused'}
+$('start').onclick=start;$('stage').addEventListener('click',e=>{if(run&&e.target===v)stop()});
+for(const b of $('pads').children)b.addEventListener('pointerdown',e=>{e.preventDefault();hit(b.dataset.a,e.timeStamp)});
+addEventListener('keydown',e=>{if(!body.classList.contains('p'))return;
+ if(bind){e.preventDefault();if(e.code!=='Escape'){const o=act(e.code);if(o&&o!==bind)S.k[o]=S.k[bind];S.k[bind]=e.code;save()}bind=null;draw();return}
+ if(!run||e.ctrlKey&&act(e.code)===null||e.metaKey)return;if(e.code==='Escape'){stop();return}const a=act(e.code);if(a){e.preventDefault();if(!e.repeat)hit(a,e.timeStamp)}});
+addEventListener('keyup',e=>{if(run&&act(e.code))e.preventDefault()});
+addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+for(const [p,t] of [[1,'Phase 1'],[2,'Phase 2']]){const h=document.createElement('p');h.textContent=p===1?'From Phase 1 on':'Phase 2';$('atk').append(h);for(const i in N)if(N[i][1]===p){const l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span'),o=document.createElement('output');c.type='checkbox';c.value=i;s.textContent=N[i][0];o.dataset.i=i;c.onchange=()=>{S.on=[...document.querySelectorAll('#atk input:checked')].map(x=>x.value);save()};l.append(c,s,o);$('atk').append(l)}}
+for(const a of ['duck','jump','dash']){const b=document.createElement('button');b.className='chip';b.dataset.a=a;b.onclick=()=>{stop();bind=a;draw();b.blur()};$('ks').append(b)}
+for(const b of $('sp').children)b.onclick=()=>{S.sp=+b.dataset.v;v.playbackRate=S.sp;save();draw();b.blur()};
+for(const b of $('ps').children)b.onclick=()=>{const p=b.dataset.p;let l=Object.keys(N).filter(i=>p==='all'||(p==='miss'?S.st[i]&&S.st[i].h<S.st[i].n:N[i][1]===+p));if(p==='miss'&&!l.length)return say('','No misses yet','Play a few first.');S.on=l;save();draw();b.blur()};
+$('lm').onchange=()=>{S.lm=$('lm').checked;save();$('lm').blur()};$('off').oninput=()=>{S.off=+$('off').value;$('ov').textContent=S.off;save()};$('off').onchange=()=>$('off').blur();
+$('rst').onclick=()=>{S.st={};S.best=0;streak=0;save();draw()};
+const tabs=[$('tg'),$('tp')];let y=0;
+function tab(p,push){if(p===body.classList.contains('p')&&push)return;if(p)y=scrollY;else stop();body.classList.toggle('p',p);tabs[0].setAttribute('aria-selected',!p);tabs[1].setAttribute('aria-selected',p);if(push){try{history.replaceState(null,'',p?'#practice':'#top')}catch{}scrollTo({top:p?0:y,behavior:'instant'})}}
+tabs[0].onclick=()=>tab(false,true);tabs[1].onclick=()=>tab(true,true);for(const b of document.querySelectorAll('[data-go=practice]'))b.onclick=()=>tab(true,true);
+tab(location.hash==='#practice');addEventListener('hashchange',()=>{if(location.hash==='#practice')tab(true);else if(location.hash)tab(false)});
+draw();
+}
+</script></body></html>
