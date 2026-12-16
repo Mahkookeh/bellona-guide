@@ -78,11 +78,11 @@ body.p #drill{display:block}body.p #guide,body.p #bar nav,body.p #spd{display:no
 <div id="guide" role="tabpanel" aria-labelledby="tg">
 <style>
 #top{position:relative;overflow:hidden;background:linear-gradient(100deg,#1c0a10 30%,#5a0d17 78%,#8f1520);min-height:min(680px,88vh);display:grid;align-items:center;padding:56px max(5vw,16px)}
-#top>svg{position:absolute;right:-5%;top:-6%;height:118%;width:auto;max-width:none}
+#top>svg{position:absolute;left:calc(max(5vw,50vw - 620px) + 600px);top:-6%;height:118%;width:auto;max-width:none}
 #top>div{position:relative;width:100%;max-width:1240px;margin-inline:auto}
-h1{font-size:clamp(58px,9vw,112px)}#top .sub{font-size:19px;color:var(--soft);margin:8px 0 22px;max-width:30em}
+h1{font-size:clamp(58px,9vw,112px)}#top .sub{font-size:19px;color:#e6cccb;margin:8px 0 22px;max-width:30em}
 #top ul{max-width:33em;font-size:18px}#top li{margin:8px 0}
-@media(max-width:760px){#top>svg{right:-62%;opacity:.16}}
+#top>svg{overflow:visible}#top>div{z-index:1}@media(max-width:1200px){#top{min-height:0;padding-top:204px;padding-bottom:44px;background:linear-gradient(#5a0d17,#1c0a10 190px)}#top>svg{left:50%;top:-165px;width:640px;height:auto;margin-left:-345px}#top::after{content:'';position:absolute;inset:90px 0 0;background:linear-gradient(transparent,#1c0a10 98px)}}
 </style>
 <section id="top">
 <svg viewBox="0 0 620 700" aria-hidden="true"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a5c"/><stop offset="1" stop-color="#a3101f"/></linearGradient><linearGradient id="k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d0a12"/><stop offset="1" stop-color="#12060a"/></linearGradient></defs>
